@@ -12,7 +12,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind("Super_L", hl.dsp.exec_cmd(programs.menu), { release = true })
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(programs.editor))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("eww open --toggle drawer"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("eww open --toggle drawer --screen $(hyprctl activeworkspace -j | jq .monitorID)"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(programs.fileManager))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(programs.terminal))
