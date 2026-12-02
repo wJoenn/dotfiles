@@ -59,6 +59,13 @@ load-nvmrc() {
 type -a nvm > /dev/null && add-zsh-hook chpwd load-nvmrc
 type -a nvm > /dev/null && load-nvmrc
 
+### Pnpm
+export PNPM_HOME='/home/joenn/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
 ## Ruby
 ### Load rbenv if installed
 type -a rbenv > /dev/null && eval "$(rbenv init -)"
@@ -69,6 +76,9 @@ export PATH="./bin:$PATH"
 # DATABASES
 ## Postgres
 export PATH="$HOME/.pgenv/bin:$HOME/.pgenv/pgsql/bin:$PATH"
+
+### Start the current pgenv server if it's not running
+type -a pgenv > /dev/null && { pgenv status 2> /dev/null | grep -q "server is running" || pgenv start &> /dev/null }
 
 # Leexi
 ## AWS
